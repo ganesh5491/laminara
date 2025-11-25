@@ -11,7 +11,7 @@ run = ["npm", "run", "start"]
 build = ["npm", "run", "build"]
 
 [[ports]]
-localPort = 5002
+localPort = 5000
 externalPort = 80
 
 [[ports]]
@@ -32,7 +32,7 @@ externalPort = 8081
 
 [[ports]]
 localPort = 35115
-externalPort = 5002
+externalPort = 5000
 
 [[ports]]
 localPort = 35161
@@ -79,7 +79,7 @@ localPort = 46245
 externalPort = 3000
 
 [env]
-PORT = "5002"
+PORT = "5000"
 
 [workflows]
 runButton = "Project"
@@ -100,7 +100,7 @@ author = "agent"
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "npm run dev"
-waitForPort = 5002
+waitForPort = 5000
 
 [agent]
 integrations = ["javascript_websocket:1.0.0", "javascript_sendgrid:1.0.0", "javascript_stripe:1.0.0", "javascript_anthropic:1.0.0", "javascript_database:1.0.0"]

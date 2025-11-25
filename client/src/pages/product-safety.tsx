@@ -352,7 +352,7 @@ export default function ProductSafety() {
                                             type="tel"
                                             value={reportForm.reporterPhone}
                                             onChange={handleInputChange}
-                                            placeholder="+91 98765 43210"
+                                            placeholder="+91 70830 96332"
                                             className="text-base py-6"
                                         />
                                     </div>
@@ -605,7 +605,7 @@ export default function ProductSafety() {
                                 </Button>
 
                                 <p className="text-sm text-center text-gray-500 mt-4">
-                                    All reports are confidential. For emergencies, please call our 24/7 hotline: +91 98765 43210
+                                    All reports are confidential. For emergencies, please call our 24/7 hotline: +91 70830 96332
                                 </p>
                             </form>
                         </Card>

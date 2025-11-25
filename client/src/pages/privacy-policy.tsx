@@ -75,7 +75,7 @@ export default function PrivacyPolicy() {
             content: [
                 "If you have questions about this Privacy Policy, please contact us:",
                 "Email: privacy@liminara.com",
-                "Phone: +91 98765 43210",
+                "Phone: +91 70830 96332",
                 "Address: Liminara House, 123 Pharma Plaza, Mumbai, Maharashtra 400001, India",
                 "Data Protection Officer: dpo@liminara.com",
             ],

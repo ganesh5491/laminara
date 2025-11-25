@@ -730,7 +730,7 @@ export default function ProductCard({ product, showDealBadge = false }: ProductC
                           <div className="mb-1 sm:mb-2"><strong>🛡️ Customer Support:</strong></div>
                           <ul className="space-y-1 ml-2 sm:ml-4">
                             <li>• Dermatologist tested products</li>
-                            <li>• 24/7 customer support: +91 98765 43210</li>
+                            <li>• 24/7 customer support: +91 70830 96332</li>
                             <li>• WhatsApp support available</li>
                             <li>• Email: support@liminara.com</li>
                           </ul>
@@ -792,13 +792,13 @@ ${receiptData.address}
 
 🛡️ CUSTOMER SUPPORT:
 • Dermatologist tested products
-• 24/7 customer support: +91 98765 43210
+• 24/7 customer support: +91 70830 96332
 • WhatsApp support available
 • Email: support@liminara.com
 
 🌟 Thank you for choosing Liminara! 🌟
 🌐 Website: www.indosaga.com
-📱 WhatsApp: +91 98765 43210
+📱 WhatsApp: +91 70830 96332
 📧 Email: support@indosaga.com
 
 =======================================

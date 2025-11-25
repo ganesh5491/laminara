@@ -28,21 +28,21 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
 
   // Generate tracking ID if not present
   const trackingId = orderData.trackingId || `TR${orderData.id.slice(-8).toUpperCase()}`;
-  
+
   // Calculate order progress based on status
   const getOrderStages = (orderStatus: string): TrackingStage[] => {
     const orderDate = new Date(orderData.createdAt);
     const statusLower = orderStatus.toLowerCase();
-    
+
     const stages: TrackingStage[] = [
       {
         id: 'placed',
         title: 'Order Placed',
         description: 'We have received your order and payment',
         status: 'completed',
-        date: orderDate.toLocaleDateString('en-IN', { 
-          day: 'numeric', 
-          month: 'short', 
+        date: orderDate.toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
           year: 'numeric',
           hour: '2-digit',
           minute: '2-digit'
@@ -55,9 +55,9 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
         title: 'Order Processing',
         description: 'Your order is being prepared for shipment',
         status: statusLower === 'pending' ? 'current' : 'completed',
-        date: statusLower !== 'pending' ? new Date(orderDate.getTime() + 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', { 
-          day: 'numeric', 
-          month: 'short', 
+        date: statusLower !== 'pending' ? new Date(orderDate.getTime() + 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
           hour: '2-digit',
           minute: '2-digit'
         }) : undefined,
@@ -69,9 +69,9 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
         title: 'Shipped',
         description: 'Your order has been shipped and is on its way',
         status: statusLower === 'processing' ? 'current' : statusLower === 'shipped' || statusLower === 'delivered' ? 'completed' : 'pending',
-        date: statusLower === 'shipped' || statusLower === 'delivered' ? new Date(orderDate.getTime() + 2 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', { 
-          day: 'numeric', 
-          month: 'short', 
+        date: statusLower === 'shipped' || statusLower === 'delivered' ? new Date(orderDate.getTime() + 2 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
           hour: '2-digit',
           minute: '2-digit'
         }) : undefined,
@@ -83,9 +83,9 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
         title: 'Out for Delivery',
         description: 'Your package is out for delivery and will arrive today',
         status: statusLower === 'shipped' ? 'current' : statusLower === 'delivered' ? 'completed' : 'pending',
-        date: statusLower === 'delivered' ? new Date(orderDate.getTime() + 6 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', { 
-          day: 'numeric', 
-          month: 'short', 
+        date: statusLower === 'delivered' ? new Date(orderDate.getTime() + 6 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
           hour: '2-digit',
           minute: '2-digit'
         }) : undefined,
@@ -97,9 +97,9 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
         title: 'Delivered',
         description: 'Your order has been successfully delivered',
         status: statusLower === 'delivered' ? 'completed' : 'pending',
-        date: statusLower === 'delivered' ? new Date(orderDate.getTime() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', { 
-          day: 'numeric', 
-          month: 'short', 
+        date: statusLower === 'delivered' ? new Date(orderDate.getTime() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
           hour: '2-digit',
           minute: '2-digit'
         }) : undefined,
@@ -121,8 +121,8 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
 
   const stages = getOrderStages(orderData.status || 'pending');
   const currentStageIndex = stages.findIndex(stage => stage.status === 'current');
-  const progressPercentage = currentStageIndex >= 0 
-    ? ((currentStageIndex + 0.5) / stages.length) * 100 
+  const progressPercentage = currentStageIndex >= 0
+    ? ((currentStageIndex + 0.5) / stages.length) * 100
     : (stages.filter(s => s.status === 'completed').length / stages.length) * 100;
 
   const getStatusColor = (status: string) => {
@@ -138,10 +138,10 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
   const getExpectedDelivery = () => {
     const orderDate = new Date(orderData.createdAt);
     const deliveryDate = new Date(orderDate.getTime() + 7 * 24 * 60 * 60 * 1000);
-    return deliveryDate.toLocaleDateString('en-IN', { 
+    return deliveryDate.toLocaleDateString('en-IN', {
       weekday: 'long',
-      day: 'numeric', 
-      month: 'long', 
+      day: 'numeric',
+      month: 'long',
       year: 'numeric'
     });
   };
@@ -188,7 +188,7 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
               <span>{Math.round(progressPercentage)}% Complete</span>
             </div>
             <div className="w-full bg-gray-200 rounded-full h-2">
-              <div 
+              <div
                 className="bg-primary h-2 rounded-full transition-all duration-500 ease-in-out"
                 style={{ width: `${progressPercentage}%` }}
               />
@@ -203,22 +203,20 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                 <div key={stage.id} className="flex items-start gap-4 pb-6 relative">
                   {/* Vertical Line */}
                   {index < stages.length - 1 && (
-                    <div 
-                      className={`absolute left-6 top-12 w-0.5 h-16 ${
-                        stage.status === 'completed' ? 'bg-green-500' : 'bg-gray-300'
-                      }`}
+                    <div
+                      className={`absolute left-6 top-12 w-0.5 h-16 ${stage.status === 'completed' ? 'bg-green-500' : 'bg-gray-300'
+                        }`}
                     />
                   )}
-                  
+
                   {/* Icon */}
-                  <div 
-                    className={`flex items-center justify-center w-12 h-12 rounded-full border-2 ${
-                      stage.status === 'completed' 
-                        ? 'bg-green-500 border-green-500 text-white' 
+                  <div
+                    className={`flex items-center justify-center w-12 h-12 rounded-full border-2 ${stage.status === 'completed'
+                        ? 'bg-green-500 border-green-500 text-white'
                         : stage.status === 'current'
-                        ? 'bg-primary border-primary text-white animate-pulse'
-                        : 'bg-gray-100 border-gray-300 text-gray-500'
-                    }`}
+                          ? 'bg-primary border-primary text-white animate-pulse'
+                          : 'bg-gray-100 border-gray-300 text-gray-500'
+                      }`}
                   >
                     {stage.status === 'completed' ? (
                       <Check className="w-6 h-6" />
@@ -226,15 +224,14 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
                       stage.icon
                     )}
                   </div>
-                  
+
                   {/* Content */}
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-start">
                       <div>
-                        <h4 className={`font-semibold ${
-                          stage.status === 'completed' ? 'text-green-700' : 
-                          stage.status === 'current' ? 'text-primary' : 'text-gray-500'
-                        }`}>
+                        <h4 className={`font-semibold ${stage.status === 'completed' ? 'text-green-700' :
+                            stage.status === 'current' ? 'text-primary' : 'text-gray-500'
+                          }`}>
                           {stage.title}
                         </h4>
                         <p className="text-sm text-gray-600 mt-1">{stage.description}</p>
@@ -276,8 +273,8 @@ const OrderTrackingModal: React.FC<OrderTrackingModalProps> = ({
           <div className="bg-blue-50 p-4 rounded-lg">
             <h4 className="font-semibold text-blue-800 mb-2">Need Help?</h4>
             <p className="text-sm text-blue-700">
-              If you have any questions about your order, please contact our customer support at 
-              <span className="font-semibold"> +91 98765 43210</span> or email us at 
+              If you have any questions about your order, please contact our customer support at
+              <span className="font-semibold"> +91 70830 96332</span> or email us at
               <span className="font-semibold"> support@indosaga.com</span>
             </p>
           </div>

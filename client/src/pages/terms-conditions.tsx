@@ -180,7 +180,7 @@ export default function TermsConditions() {
                     </p>
                     <div className="space-y-2 text-gray-700">
                         <p>📧 Email: legal@liminara.com</p>
-                        <p>📞 Phone: +91 98765 43210</p>
+                        <p>📞 Phone: +91 70830 96332</p>
                         <p>📍 Address: Liminara House, 123 Pharma Plaza, Mumbai, Maharashtra 400001, India</p>
                     </div>
                 </motion.div>

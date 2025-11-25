@@ -25,7 +25,7 @@ import CartModal from "@/components/cart-modal";
 
 import WishlistModal from "@/components/wishlist-modal";
 
-import FloatingChatbot from "@/components/floating-chatbot";
+import FloatingChat from "@/components/FloatingChat";
 
 import ScrollToTop from "@/components/scroll-to-top";
 
@@ -49,7 +49,7 @@ import Wishlist from "@/pages/wishlist";
 
 import Profile from "@/pages/profile";
 
-import About from "@/pages/about";
+// import About from "@/pages/about";
 
 import Contact from "@/pages/contact";
 
@@ -142,7 +142,7 @@ function AppContent() {
 
           <Route path="orders" element={<Profile />} />
 
-          <Route path="about" element={<About />} />
+          {/* <Route path="about" element={<About />} /> */}
 
           <Route path="contact" element={<Contact />} />
 
@@ -208,7 +208,7 @@ function AppContent() {
       <WishlistModal isOpen={isWishlistOpen} onClose={() => setIsWishlistOpen(false)} />
 
       {/* Floating Chat Icon */}
-      <FloatingChatbot />
+      <FloatingChat />
 
 
 

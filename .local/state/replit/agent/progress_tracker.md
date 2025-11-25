@@ -66,17 +66,17 @@
 [x] 62. Dependencies reinstalled and tsx build tool working
 [x] 63. Database schema pushed and tables created successfully  
 [x] 64. Database seeded with 6 categories and 19 products
-[x] 65. Application running without errors on port 5002
+[x] 65. Application running without errors on port 5000
 [x] 66. MIGRATION COMPLETION VERIFIED: All systems operational in Replit environment
 [x] 67. FINAL MIGRATION: TSX dependency installed and build tools working
 [x] 68. PostgreSQL database created and configured successfully
 [x] 69. Database schema pushed and 6 categories + 19 products seeded
-[x] 70. Application successfully running on port 5002 without errors
+[x] 70. Application successfully running on port 5000 without errors
 [x] 71. MIGRATION COMPLETED: Project fully migrated from Replit Agent to Replit environment
 [x] 72. Dependencies installed and TSX build tool working properly
 [x] 73. PostgreSQL database created and configured successfully
 [x] 74. Database schema pushed and 6 categories + 19 products seeded
-[x] 75. Application successfully running on port 5002 without errors
+[x] 75. Application successfully running on port 5000 without errors
 [x] 76. FINAL MIGRATION VERIFICATION: All systems operational in Replit environment
 [x] 77. Added optional image upload functionality to product reviews
 [x] 78. Created server-side endpoint for handling review image uploads  
@@ -98,7 +98,7 @@
 [x] 92. FINAL MIGRATION: Dependencies installed and tsx build tool working properly
 [x] 93. PostgreSQL database created and configured successfully  
 [x] 94. Database schema pushed and 6 categories + 19 products seeded
-[x] 95. Application successfully running on port 5002 without errors
+[x] 95. Application successfully running on port 5000 without errors
 [x] 96. Q&A FUNCTIONALITY FIXED: Added admin interface for answering customer questions
 [x] 97. Admin mode toggle allows store owners to switch between customer and admin view
 [x] 98. Answer forms enable admins to respond to unanswered questions with detailed responses
@@ -139,12 +139,12 @@
 [x] 103. FINAL MIGRATION: Dependencies reinstalled and tsx build tool working properly
 [x] 104. PostgreSQL database created and configured successfully  
 [x] 105. Database schema pushed and 6 categories + 19 products seeded
-[x] 106. Application successfully running on port 5002 without errors
+[x] 106. Application successfully running on port 5000 without errors
 [x] 107. MIGRATION COMPLETED: Project fully migrated from Replit Agent to Replit environment
 [x] 108. TSX dependency installed and build tools working properly
 [x] 109. Database schema pushed successfully and tables created
 [x] 110. Database seeded with 6 categories, 30 subcategories, and 19 products
-[x] 111. Application successfully running on port 5002 without errors
+[x] 111. Application successfully running on port 5000 without errors
 [x] 112. FINAL MIGRATION VERIFICATION: Project fully operational in Replit environment
 [x] 113. FIXED SUBCATEGORY FILTERING: Updated products to have proper subcategory associations
 [x] 114. 18 products now properly linked to their respective subcategories (King Size beds, Dining chairs, Pooja Ghar, etc.)
@@ -244,19 +244,19 @@
 [x] 208. PostgreSQL database created and configured successfully
 [x] 209. Database schema pushed and tables created successfully
 [x] 210. Database seeded with 6 categories, 30 subcategories, and 19 products
-[x] 211. Application successfully running on port 5002 without errors
+[x] 211. Application successfully running on port 5000 without errors
 [x] 212. MIGRATION COMPLETED: Project fully migrated from Replit Agent to Replit environment
 [x] 213. TSX dependency installed and build tools working properly
 [x] 214. PostgreSQL database created and configured successfully  
 [x] 215. Database schema pushed and tables created successfully
 [x] 216. Database seeded with 6 categories, 30 subcategories, and 19 products
-[x] 217. Application successfully running on port 5002 without errors
+[x] 217. Application successfully running on port 5000 without errors
 [x] 218. FINAL MIGRATION VERIFICATION: All systems operational in Replit environment
 [x] 219. FINAL MIGRATION: TSX dependency installed and working properly  
 [x] 220. PostgreSQL database created and configured successfully
 [x] 221. Database schema pushed and tables created successfully
 [x] 222. Database seeded with 6 categories, 30 subcategories, and 19 products
-[x] 223. Application successfully running on port 5002 without errors
+[x] 223. Application successfully running on port 5000 without errors
 [x] 224. TypeScript compilation errors resolved (deals.tsx and payment-cod.tsx)
 [x] 225. MIGRATION COMPLETED: Project fully migrated from Replit Agent to Replit environment
 [x] 226. All authentication, payment, and core functionality working properly
@@ -266,13 +266,13 @@
 [x] 230. PostgreSQL database created and configured successfully
 [x] 231. Database schema pushed and tables created successfully
 [x] 232. Database seeded with 6 categories, 30 subcategories, and 19 products
-[x] 233. Application successfully running on port 5002 without errors
+[x] 233. Application successfully running on port 5000 without errors
 [x] 234. MIGRATION COMPLETED: Project fully migrated from Replit Agent to Replit environment
 [x] 235. FINAL MIGRATION: TSX dependency installed and working properly
 [x] 236. PostgreSQL database created and configured successfully
 [x] 237. Database schema pushed and tables created successfully
 [x] 238. Database seeded with 6 categories, 30 subcategories, and 19 products
-[x] 239. Application successfully running on port 5002 without errors
+[x] 239. Application successfully running on port 5000 without errors
 [x] 240. SMS INTEGRATION CONFIGURED: Fast2SMS API key added and SMS service ready
 [x] 241. SMS functionality tested - requires ₹100 wallet balance activation
 [x] 242. Order success handler integrated with SMS notifications
@@ -283,7 +283,7 @@
 [x] 247. PostgreSQL database created and configured successfully
 [x] 248. Database schema pushed and tables created successfully
 [x] 249. Database seeded with 6 categories, 30 subcategories, and 19 products
-[x] 250. Application successfully running on port 5002 without errors
+[x] 250. Application successfully running on port 5000 without errors
 [x] 251. MIGRATION COMPLETED: Project fully migrated from Replit Agent to Replit environment
 [x] 252. ADDED WARRANTY/GUARANTEE TAB: Successfully added comprehensive warranty section to product detail tabs
 [x] 253. Updated TabsList from 5 to 6 columns to accommodate new warranty tab
@@ -297,12 +297,12 @@
 [x] 261. PostgreSQL database created and configured successfully
 [x] 262. Database schema pushed and tables created successfully
 [x] 263. Database seeded with 6 categories, 30 subcategories, and 19 products
-[x] 264. Application successfully running on port 5002 without errors
+[x] 264. Application successfully running on port 5000 without errors
 [x] 265. RAZORPAY PAYMENT VERIFICATION ISSUE RESOLVED: Added missing RAZORPAY_KEY_SECRET and RAZORPAY_TEST_KEY_SECRET to environment
 [x] 266. Payment verification endpoint now has access to secret keys for signature validation
 [x] 267. "Payment Verification Failed" error resolved - all payment methods now working properly
 [x] 268. FINAL MIGRATION COMPLETION: Project successfully migrated from Replit Agent to Replit environment
-[x] 269. All dependencies installed and application running without errors on port 5002
+[x] 269. All dependencies installed and application running without errors on port 5000
 [x] 270. Database schema pushed and seeded with complete product catalog
 [x] 271. Authentication, payments, and all core functionality fully operational
 [x] 272. Razorpay payment integration working with live credentials and proper verification
@@ -327,7 +327,7 @@
 [x] 272. PostgreSQL database created and configured successfully
 [x] 273. Database schema pushed and tables created successfully
 [x] 274. Database seeded with 6 categories, 30 subcategories, and 19 products
-[x] 275. Application successfully running on port 5002 without errors
+[x] 275. Application successfully running on port 5000 without errors
 [x] 276. MIGRATION COMPLETED: Project fully migrated from Replit Agent to Replit environment
 [x] 277. RAZORPAY PAYMENT ENHANCEMENT: Enhanced payment modal with comprehensive offers for all payment methods
 [x] 278. UPI OFFERS: Added 5 detailed UPI offers including cashback, no gateway charges, and instant refunds
@@ -357,7 +357,7 @@
 [x] 295. SMTP EMAIL SERVICE: Gmail credentials configured for customer and order notifications
 [x] 296. FAST2SMS SERVICE: SMS API configured for order confirmation messages
 [x] 297. SESSION SECURITY: Secure session secret configured for user authentication
-[x] 298. APPLICATION RUNNING: Server successfully running on port 5002 with all services operational
+[x] 298. APPLICATION RUNNING: Server successfully running on port 5000 with all services operational
 [x] 299. FINAL MIGRATION COMPLETED: Project successfully migrated from Replit Agent to Replit environment
 [x] 300. ALL SYSTEMS OPERATIONAL: Authentication, payments, emails, SMS, and database fully functional
 [x] 301. FIXED RAZORPAY AUTHENTICATION: Added RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET environment variables
@@ -414,7 +414,7 @@
 [x] 352. ORDER CONFIRMATION PORTAL COMPLETED: Order confirmation modal now displays properly above navigation bar without clipping
 [x] 353. BOTH MODALS FIXED: Payment modal and order confirmation modal both use React Portal with highest z-index (2147483647)
 [x] 354. FIXED MISSING CROSS-ENV DEPENDENCY: Installed cross-env package to resolve application startup failure
-[x] 355. APPLICATION STARTUP SUCCESSFUL: Server now running properly on port 5002 without errors
+[x] 355. APPLICATION STARTUP SUCCESSFUL: Server now running properly on port 5000 without errors
 [x] 356. VERIFIED CORE FUNCTIONALITY: Auth0, Razorpay, database, and API endpoints all working correctly
 [x] 357. ENHANCED "OUR JOURNEY" TIMELINE: Added dynamic directional animations, floating particles, 3D transforms, shimmer effects, and interactive elements
 [x] 358. FIXED PAYMENT MODAL Z-INDEX ISSUE: Resolved Razorpay overlay layering conflict by temporarily hiding modal during checkout
@@ -442,11 +442,11 @@
 [x] 377. COD "User not found" error resolved - authentication flow now works properly for all payment methods
 [x] 378. FIXED ORDER CONFIRMATION ISSUE: Updated /api/verify-direct-payment endpoint to use database-generated order IDs
 [x] 379. "Order Not Found" error resolved - order success page now displays correctly after payment
-[x] 380. Dependencies installed and application running without errors on port 5002
+[x] 380. Dependencies installed and application running without errors on port 5000
 [x] 381. All authentication, payment, and core functionality verified working properly
 [x] 382. FINAL MIGRATION COMPLETION: Project successfully migrated from Replit Agent to Replit environment with all issues resolved
 [x] 376. FIXED COD ORDER AUTHENTICATION ISSUE: Resolved "User not found" error by updating /api/orders/cod endpoint to use email-based user lookup
 [x] 377. COD PAYMENT BUG RESOLVED: Authentication flow now works properly for all payment methods including Cash on Delivery
-[x] 378. APPLICATION VERIFIED OPERATIONAL: All dependencies installed, server running on port 5002, database connected, Auth0 working
+[x] 378. APPLICATION VERIFIED OPERATIONAL: All dependencies installed, server running on port 5000, database connected, Auth0 working
 [x] 379. FINAL MIGRATION VERIFICATION: All authentication, payment, cart, and core functionality tested and working properly
 [x] 380. REPLIT AGENT TO REPLIT MIGRATION COMPLETED SUCCESSFULLY: Project fully operational in standard Replit environment

@@ -18,7 +18,7 @@ import c8 from '../../public/images/c8.jpg';
 import c9 from '../../public/images/c9.jpg';
 import cosmeticProductsData from '@/data/cosmetic-products.json';
 import categoriesData from '@/data/categories.json';
-
+import CosmeticsProducts from "./cosmetics-products";
 
 
 // register ScrollTrigger
@@ -191,18 +191,10 @@ export default function Home() {
               style={{ background: 'linear-gradient(90deg,#FBE2E8,#FDEDED)', color: '#6B1F2C' }}
               data-testid="button-explore-collection"
             >
+
               Shop the Collection
               <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-
-            <Button
-              onClick={() => setLocation('/consultation')}
-              variant="outline"
-              className="rounded-full px-6 py-3 border-2 border-pink-200 text-pink-700 font-medium"
-            >
-              Book a Consultation
-            </Button>
-          </div>
+            </Button></div>
 
           <div className="flex flex-wrap gap-4 text-sm">
             <div className="flex items-center bg-white/60 rounded-lg px-3 py-2 border border-pink-50">
@@ -222,8 +214,40 @@ export default function Home() {
       </section>
 
       {/* CATEGORIES */}
-      <section className="py-16 bg-[--section-bg]" style={{ ['--section-bg' as any]: pastelMint }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* <section className="py-16 bg-gradient-to-b from-pink-50/30 via-white to-pink-100/10 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `radial-gradient(circle, #ec4899 1px, transparent 1px)`,
+            backgroundSize: '40px 40px'
+          }} />
+        </div>
+
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {Array.from({ length: 15 }).map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+              }}
+              animate={{
+                y: [0, -50, 0],
+                rotate: [0, 360],
+                opacity: [0.1, 0.3, 0.1],
+              }}
+              transition={{
+                duration: 5 + Math.random() * 3,
+                repeat: Infinity,
+                delay: Math.random() * 2,
+              }}
+            >
+              <Sparkles className="h-8 w-8 text-pink-400/100" />
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-3">Explore Our Range</h2>
             <p className="text-lg text-gray-700 max-w-2xl mx-auto">Curated categories to match your skincare goals.</p>
@@ -253,17 +277,21 @@ export default function Home() {
 
           <div className="text-center">
             <Link href="/products">
-              <Button className="rounded-full px-8 py-3 font-semibold shadow-lg" style={{ background: goldAccent, color: 'white' }}>
+              <Button className="rounded-full px-8 py-3 font-semibold shadow-lg bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 text-white">
                 View All Products
-                n                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      <div id="cosmetics-section">
+        <CosmeticsProducts />
+      </div>
 
       {/* FEATURED */}
-      <section id="featured-products" className="py-24 relative overflow-hidden" style={{ background: `linear-gradient(180deg, ${pastelPink} 0%, #fff 70%)` }}>
+      <section id="collection-section" className="py-24 relative overflow-hidden" style={{ background: `linear-gradient(180deg, ${pastelPink} 0%, #fff 70%)` }}>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header + controls */}
@@ -408,7 +436,7 @@ export default function Home() {
               </motion.div>
 
               <div className="mt-6 text-center">
-                <Link href="/products">
+                <Link to="/products">
                   <Button className="rounded-full px-6 py-2" style={{ background: 'linear-gradient(90deg,#F9D7DE,#FDE9EE)', color: '#7A1530' }}>View All Products</Button>
                 </Link>
               </div>
@@ -448,86 +476,111 @@ export default function Home() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-28" style={{ background: `linear-gradient(180deg, ${pastelPink} 0%, #fff 50%)` }}>
+      <section className="py-12 md:py-20" style={{ background: `linear-gradient(180deg, ${pastelPink} 0%, #fff 50%)` }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-serif font-bold text-pink-800 mb-2">What Our Customers Say</h2>
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-pink-800 mb-2">What Our Customers Say</h2>
             <p className="text-pink-600">Real skin journeys — shared with love.</p>
           </div>
 
-          {/* Unique polaroid carousel layout */}
-          <div className="relative flex items-center justify-center" style={{ minHeight: '420px' }}>
-            {/* Background soft circle */}
-            <div className="absolute w-[680px] h-[680px] rounded-full bg-gradient-to-r from-pink-50 to-pink-100 opacity-60 -z-10" />
-
-            {/* Polaroid stack */}
-            <div className="relative w-full max-w-4xl mx-auto flex items-center justify-center">
-              {testimonials.map((t, i) => {
-                const rotate = (i - currentTestimonialIndex) * 6 + (i % 2 === 0 ? -8 : 8);
-                const offset = (i - currentTestimonialIndex) * 40;
-                const zIndex = 20 - Math.abs(i - currentTestimonialIndex);
-                return (
-                  <div
-                    key={i}
-                    onClick={() => setCurrentTestimonialIndex(i)}
-                    className="cursor-pointer absolute w-64 bg-white rounded-xl shadow-2xl p-4 transition-all duration-500"
-                    style={{
-                      transform: `translateX(${offset}px) rotate(${rotate}deg)`,
-                      left: '50%',
-                      top: '50%',
-                      marginLeft: '-160px',
-                      marginTop: '-140px',
-                      zIndex
-                    }}
-                  >
-                    <div className="flex items-center mb-3">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white font-bold mr-3">{t.initials}</div>
-                      <div>
-                        <div className="font-semibold text-pink-800">{t.name}</div>
-                        <div className="text-xs text-pink-500">{t.location}</div>
-                      </div>
-                    </div>
-                    <p className="text-sm text-pink-600">"{t.review}"</p>
-
-                    <div className="mt-3 flex items-center justify-between">
-                      <div className="flex items-center">
-                        {[...Array(t.rating)].map((_, r) => (
-                          <Star key={r} className="h-4 w-4 text-amber-400" />
-                        ))}
-                      </div>
-                      <div className="text-xs text-pink-400">Click to view</div>
-                    </div>
+          {/* Mobile: Simple Slideshow */}
+          <div className="md:hidden">
+            <div className="relative max-w-sm mx-auto">
+              {/* Card */}
+              <div className="bg-white rounded-2xl shadow-lg p-6">
+                <div className="flex items-center mb-4">
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white font-bold text-lg mr-3">
+                    {testimonials[currentTestimonialIndex]?.initials}
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                  <div>
+                    <div className="font-semibold text-pink-800 text-lg">{testimonials[currentTestimonialIndex]?.name}</div>
+                    <div className="text-sm text-pink-500">{testimonials[currentTestimonialIndex]?.location}</div>
+                  </div>
+                </div>
 
-          {/* Detailed panel beneath */}
-          <div className="mt-12 flex flex-col md:flex-row items-center md:items-start gap-6">
-            <div className="bg-white rounded-3xl p-6 shadow-md flex-1">
-              <div className="flex items-start gap-4">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-pink-500 to-pink-700 flex items-center justify-center text-white font-bold text-xl">{testimonials[currentTestimonialIndex]?.initials}</div>
-                <div>
-                  <div className="font-semibold text-pink-800 text-lg">{testimonials[currentTestimonialIndex]?.name}</div>
-                  <div className="text-sm text-pink-500">{testimonials[currentTestimonialIndex]?.location} • {testimonials[currentTestimonialIndex]?.rating}★</div>
+                <p className="text-pink-700 mb-4">"{testimonials[currentTestimonialIndex]?.review}"</p>
+
+                <div className="flex items-center">
+                  {[...Array(testimonials[currentTestimonialIndex]?.rating || 5)].map((_, r) => (
+                    <Star key={r} className="h-4 w-4 text-amber-400 fill-amber-400" />
+                  ))}
                 </div>
               </div>
 
-              <div className="mt-4 text-pink-700">"{testimonials[currentTestimonialIndex]?.review}"</div>
+              {/* Navigation Arrows */}
+              <button
+                onClick={() => setCurrentTestimonialIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
+                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-pink-600 hover:bg-pink-50"
+              >
+                ◀
+              </button>
+              <button
+                onClick={() => setCurrentTestimonialIndex((prev) => (prev + 1) % testimonials.length)}
+                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-pink-600 hover:bg-pink-50"
+              >
+                ▶
+              </button>
 
-              <div className="mt-6 flex items-center gap-3">
-                <Button onClick={() => toast({ title: 'Thanks for the love!', description: 'We appreciate your feedback.' })} className="rounded-full px-4 py-2 bg-pink-600 text-white">Leave a Review</Button>
-                <Button variant="ghost" onClick={() => setLocation('/reviews')} className="text-pink-600">See all reviews</Button>
+              {/* Dots */}
+              <div className="flex items-center justify-center gap-2 mt-6">
+                {testimonials.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrentTestimonialIndex(i)}
+                    className={`w-2 h-2 rounded-full transition-all ${i === currentTestimonialIndex ? 'bg-pink-600 w-6' : 'bg-pink-200'}`}
+                  />
+                ))}
               </div>
             </div>
+          </div>
 
-            {/* Video testimonial card */}
-            <div className="w-full md:w-1/3 bg-pink-50 rounded-2xl p-4 border border-pink-100 shadow-sm">
-              <div className="w-full h-44 bg-black/5 rounded-lg overflow-hidden mb-4 flex items-center justify-center">
-                <div className="text-pink-600 font-semibold">▶ Video Testimonial</div>
+          {/* Desktop: Polaroid Stack Animation */}
+          <div className="hidden md:block">
+            <div className="relative flex items-center justify-center" style={{ minHeight: '320px' }}>
+              {/* Background soft circle */}
+              <div className="absolute w-[680px] h-[680px] rounded-full bg-gradient-to-r from-pink-50 to-pink-100 opacity-60 -z-10" />
+
+              {/* Polaroid stack */}
+              <div className="relative w-full max-w-4xl mx-auto flex items-center justify-center">
+                {testimonials.map((t, i) => {
+                  const rotate = (i - currentTestimonialIndex) * 6 + (i % 2 === 0 ? -8 : 8);
+                  const offset = (i - currentTestimonialIndex) * 40;
+                  const zIndex = 20 - Math.abs(i - currentTestimonialIndex);
+                  return (
+                    <div
+                      key={i}
+                      onClick={() => setCurrentTestimonialIndex(i)}
+                      className="cursor-pointer absolute w-64 bg-white rounded-xl shadow-2xl p-4 transition-all duration-500"
+                      style={{
+                        transform: `translateX(${offset}px) rotate(${rotate}deg)`,
+                        left: '50%',
+                        top: '50%',
+                        marginLeft: '-160px',
+                        marginTop: '-140px',
+                        zIndex
+                      }}
+                    >
+                      <div className="flex items-center mb-3">
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white font-bold mr-3">{t.initials}</div>
+                        <div>
+                          <div className="font-semibold text-pink-800">{t.name}</div>
+                          <div className="text-xs text-pink-500">{t.location}</div>
+                        </div>
+                      </div>
+                      <p className="text-sm text-pink-600">"{t.review}"</p>
+
+                      <div className="mt-3 flex items-center justify-between">
+                        <div className="flex items-center">
+                          {[...Array(t.rating)].map((_, r) => (
+                            <Star key={r} className="h-4 w-4 text-amber-400 fill-amber-400" />
+                          ))}
+                        </div>
+                        <div className="text-xs text-pink-400">Click to view</div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-              <div className="text-sm text-pink-600">Watch customers share their skin journeys and see real before/after results.</div>
             </div>
           </div>
         </div>

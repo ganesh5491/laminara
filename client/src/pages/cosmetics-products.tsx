@@ -14,6 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { InteractiveCard } from "@/components/ui/InteractiveCard";
 
 import {
   Sparkles,
@@ -28,9 +29,16 @@ import {
   Shield,
 } from "lucide-react";
 
-/* ---------------------------
-   SAMPLE PRODUCT DATA
-   --------------------------- */
+import c1 from "../../public/images/c1.jpg";
+import c2 from "../../public/images/c2.jpg";
+import c3 from "../../public/images/c3.jpg";
+import c4 from "../../public/images/c4.jpg";
+import c5 from "../../public/images/c5.jpg";
+import c6 from "../../public/images/c6.jpg";
+
+/* ------------------------------------
+   Sample Product Data
+------------------------------------ */
 const cosmeticsProducts = [
   {
     id: 101,
@@ -44,6 +52,7 @@ const cosmeticsProducts = [
     activeIngredient: ["Niacinamide (Vitamin B3)", "Vitamin C"],
     dermatologyTested: true,
     collection: "Clinical",
+    image: c1,
   },
   {
     id: 102,
@@ -57,10 +66,11 @@ const cosmeticsProducts = [
     activeIngredient: ["Hyaluronic Acid"],
     dermatologyTested: true,
     collection: "Everyday",
+    image: c2,
   },
   {
     id: 103,
-    name: "Anti-Aging Night Cream",
+    name: "Skincare Cream",
     skinType: ["dry", "normal", "combination"],
     concern: ["Fine Lines"],
     benefit: "Reduces wrinkles, firms skin overnight",
@@ -70,6 +80,7 @@ const cosmeticsProducts = [
     activeIngredient: ["Retinol", "Peptides"],
     dermatologyTested: true,
     collection: "Clinical",
+    image: c3,
   },
   {
     id: 104,
@@ -83,6 +94,7 @@ const cosmeticsProducts = [
     activeIngredient: [],
     dermatologyTested: true,
     collection: "Organic",
+    image: c4,
   },
   {
     id: 105,
@@ -96,6 +108,7 @@ const cosmeticsProducts = [
     activeIngredient: [],
     dermatologyTested: true,
     collection: "Clinical",
+    image: c5,
   },
   {
     id: 106,
@@ -109,13 +122,13 @@ const cosmeticsProducts = [
     activeIngredient: [],
     dermatologyTested: true,
     collection: "Organic",
+    image: c6,
   },
 ];
 
-/* ---------------------------
+/* ------------------------------------
    Skin Finder Quiz
-   - calls onComplete(filters)
-   --------------------------- */
+------------------------------------ */
 function SkinFinderQuiz({ onComplete }: { onComplete: (filters: any) => void }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -142,7 +155,6 @@ function SkinFinderQuiz({ onComplete }: { onComplete: (filters: any) => void }) 
     if (step < questions.length - 1) {
       setStep(step + 1);
     } else {
-      // map quiz answers to filters and call onComplete
       const filters: any = {
         concerns: [],
         skinType: "",
@@ -151,6 +163,7 @@ function SkinFinderQuiz({ onComplete }: { onComplete: (filters: any) => void }) 
       };
 
       const primary = newAnswers.q0;
+
       if (primary === "Dryness") {
         filters.concerns.push("Dryness");
         filters.ingredient.push("Hyaluronic Acid");
@@ -172,26 +185,20 @@ function SkinFinderQuiz({ onComplete }: { onComplete: (filters: any) => void }) 
       if (mid === "Tight & Dry") filters.skinType = "dry";
       if (mid === "Oily T-zone") filters.skinType = "combination";
       if (mid === "Balanced") filters.skinType = "normal";
-      if (mid === "Flaky patches") {
-        filters.skinType = "dry";
-        if (!filters.concerns.includes("Dryness")) filters.concerns.push("Dryness");
-      }
+      if (mid === "Flaky patches") filters.skinType = "dry";
 
       onComplete(filters);
     }
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full">
       {step < questions.length ? (
         <>
           <div className="mb-4">
             <div className="flex gap-2 mb-4">
               {questions.map((_, i) => (
-                <div
-                  key={i}
-                  className={`h-2 flex-1 rounded-full ${i <= step ? "bg-pink-600" : "bg-gray-200"}`}
-                />
+                <div key={i} className={`h-2 flex-1 rounded-full ${i <= step ? "bg-pink-600" : "bg-gray-200"}`} />
               ))}
             </div>
             <p className="text-sm text-muted-foreground">
@@ -217,19 +224,20 @@ function SkinFinderQuiz({ onComplete }: { onComplete: (filters: any) => void }) 
       ) : (
         <div className="text-center py-8">
           <Sparkles className="h-16 w-16 text-pink-600 mx-auto mb-4 animate-pulse" />
-          <h3 className="text-2xl font-bold text-liminara-charcoal mb-4">Analyzing Your Profile...</h3>
-          <p className="text-muted-foreground mb-6">We're finding the perfect products for your skin!</p>
+          <h3 className="text-2xl font-bold">Analyzing Your Profile...</h3>
+          <p className="text-muted-foreground">We're finding the perfect products for your skin!</p>
         </div>
       )}
     </div>
   );
 }
 
-/* ---------------------------
-   PrecisionSidebar (updated)
-   --------------------------- */
+/* ------------------------------------
+   Precision Sidebar
+------------------------------------ */
 function PrecisionSidebar({ onChange }: { onChange?: (filters: any) => void }) {
   const concernsOptions = ["Dullness", "Fine Lines", "Dryness", "Pigmentation", "Sensitivity", "Redness"];
+  const ingredients = ["Niacinamide (Vitamin B3)", "Vitamin C", "Hyaluronic Acid", "Retinol", "Peptides"];
 
   const textures = [
     { id: "serum", label: "Serum", icon: dropletIcon },
@@ -238,15 +246,13 @@ function PrecisionSidebar({ onChange }: { onChange?: (filters: any) => void }) {
     { id: "oil", label: "Oil", icon: oilIcon },
   ];
 
-  const ingredients = ["Niacinamide (Vitamin B3)", "Vitamin C", "Hyaluronic Acid", "Retinol", "Peptides"];
-
   const [selectedConcerns, setSelectedConcerns] = useState<Set<string>>(new Set());
   const [concernIndex, setConcernIndex] = useState(0);
-  const [skinType, setSkinType] = useState<string>("");
+  const [skinType, setSkinType] = useState("");
   const [sensitive, setSensitive] = useState(false);
-  const [texture, setTexture] = useState<string>("");
+  const [texture, setTexture] = useState("");
   const [selectedIngredient, setSelectedIngredient] = useState<string[]>([]);
-  const [skinTypeValue, setSkinTypeValue] = useState<number>(50);
+  const [skinTypeValue, setSkinTypeValue] = useState(50);
 
   const filters = useMemo(
     () => ({
@@ -261,7 +267,7 @@ function PrecisionSidebar({ onChange }: { onChange?: (filters: any) => void }) {
     [selectedConcerns, concernIndex, skinType, sensitive, texture, selectedIngredient, skinTypeValue]
   );
 
-  React.useEffect(() => onChange && onChange(filters), [filters, onChange]);
+  React.useEffect(() => onChange && onChange(filters), [filters]);
 
   function skinTypeFromValue(v: number) {
     if (v <= 24) return "dry";
@@ -271,26 +277,15 @@ function PrecisionSidebar({ onChange }: { onChange?: (filters: any) => void }) {
   }
 
   function toggleConcernByIndex(idx: number) {
-    const clamped = Math.max(0, Math.min(concernsOptions.length - 1, idx));
-    const option = concernsOptions[clamped];
+    const option = concernsOptions[idx];
     const newSet = new Set(selectedConcerns);
     newSet.has(option) ? newSet.delete(option) : newSet.add(option);
     setSelectedConcerns(newSet);
-    setConcernIndex(clamped);
-  }
-
-  function handleConcernSliderChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const rounded = Math.round(Number(e.target.value));
-    setConcernIndex(rounded);
-  }
-
-  // When releasing the slider, toggle the concern at current index
-  function commitConcernIndex() {
-    toggleConcernByIndex(concernIndex);
+    setConcernIndex(idx);
   }
 
   return (
-    <div className="w-full md:w-80 p-4">
+    <div className="w-full lg:w-80 p-4 lg:sticky lg:top-24">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-semibold">SHOP WITH PRECISION</h3>
         <button
@@ -310,54 +305,40 @@ function PrecisionSidebar({ onChange }: { onChange?: (filters: any) => void }) {
       </div>
 
       <div className="bg-white rounded-2xl p-6 shadow-md border border-gray-200">
-        {/* Shop by Concern */}
+        {/* -------------------- Concern -------------------- */}
         <section className="mb-6 pb-6 border-b border-gray-200">
           <h4 className="text-xs font-medium text-gray-600 mb-3">Shop By Concern</h4>
 
-          <div className="grid grid-cols-2 gap-2 mb-4">
-            {concernsOptions.map((c, idx) => {
-              const active = selectedConcerns.has(c);
-              return (
-                <motion.button
-                  key={c}
-                  onClick={() => toggleConcernByIndex(idx)}
-                  whileTap={{ scale: 0.96 }}
-                  className={`text-xs px-3 py-2 rounded-md border transition-all ${
-                    active ? "bg-pink-600 text-white border-pink-600" : "bg-white text-gray-700 border-gray-300 hover:border-pink-400"
+          <div className="grid grid-cols-2 gap-2 mb-3">
+            {concernsOptions.map((c, idx) => (
+              <button
+                key={c}
+                onClick={() => toggleConcernByIndex(idx)}
+                className={`text-xs px-3 py-2 rounded-md border transition ${selectedConcerns.has(c)
+                  ? "bg-pink-600 text-white border-pink-600"
+                  : "bg-white text-gray-700 border-gray-300 hover:border-pink-400"
                   }`}
-                >
-                  {c}
-                </motion.button>
-              );
-            })}
+              >
+                {c}
+              </button>
+            ))}
           </div>
 
-          {/* Concern slider */}
           <div className="mb-3">
-            <div className="text-[11px] text-gray-500 mb-2">
-              Quick toggle: <span className="font-medium text-gray-700">{concernsOptions[concernIndex]}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <input
-                type="range"
-                min={0}
-                max={concernsOptions.length - 1}
-                step={1}
-                value={concernIndex}
-                onChange={handleConcernSliderChange}
-                onMouseUp={commitConcernIndex}
-                onTouchEnd={commitConcernIndex}
-                className="w-full"
-                aria-label="Concern selector"
-              />
-              <span className="text-xs w-10 text-right">
-                {concernIndex + 1}/{concernsOptions.length}
-              </span>
-            </div>
+            <input
+              type="range"
+              min={0}
+              max={concernsOptions.length - 1}
+              step={1}
+              value={concernIndex}
+              onChange={(e) => setConcernIndex(Number(e.target.value))}
+              onMouseUp={() => toggleConcernByIndex(concernIndex)}
+              className="w-full"
+            />
           </div>
 
           <div className="flex flex-wrap gap-2 text-xs">
-            {Array.from(selectedConcerns).length ? (
+            {selectedConcerns.size ? (
               Array.from(selectedConcerns).map((c) => (
                 <span key={c} className="px-2 py-1 bg-pink-50 border border-pink-200 rounded-md">
                   {c}
@@ -369,64 +350,72 @@ function PrecisionSidebar({ onChange }: { onChange?: (filters: any) => void }) {
           </div>
         </section>
 
-        {/* Shop By Skin Type */}
+        {/* -------------------- Skin Type -------------------- */}
         <section className="mb-6 pb-6 border-b border-gray-200">
           <h4 className="text-xs font-medium text-gray-600 mb-3">Shop By Skin Type</h4>
 
-          <div className="flex items-center gap-2 mb-2">
-            <input
-              type="range"
-              min={0}
-              max={100}
-              value={skinTypeValue}
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                setSkinTypeValue(v);
-                setSkinType(skinTypeFromValue(v));
-              }}
-              className="w-full"
-            />
-            <span className="text-xs w-10 text-right">{skinTypeValue}</span>
-          </div>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={skinTypeValue}
+            onChange={(e) => {
+              const v = Number(e.target.value);
+              setSkinTypeValue(v);
+              setSkinType(skinTypeFromValue(v));
+            }}
+            className="w-full"
+          />
 
-          <div className="flex gap-2 text-xs">
+          <div className="flex gap-2 mt-2 text-xs">
             {["dry", "normal", "combination", "oily"].map((type) => (
-              <span key={type} className={`px-2 py-1 rounded-md ${skinType === type ? "bg-pink-50 border border-pink-200" : ""}`}>
-                {type.charAt(0).toUpperCase() + type.slice(1)}
+              <span
+                key={type}
+                className={`px-2 py-1 rounded-md ${skinType === type ? "bg-pink-100 border border-pink-200" : "text-gray-500"
+                  }`}
+              >
+                {type}
               </span>
             ))}
           </div>
 
           <div className="flex items-center justify-between mt-4 pt-4 border-t">
-            <span className="text-xs text-gray-600">Sensitive?</span>
-            <label className="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" className="sr-only peer" checked={sensitive} onChange={() => setSensitive((p) => !p)} />
-              <div className="w-10 h-6 bg-gray-200 rounded-full peer-checked:bg-pink-500 transition" />
-            </label>
+            <span className="text-xs">Sensitive?</span>
+            <input
+              type="checkbox"
+              checked={sensitive}
+              onChange={() => setSensitive((p) => !p)}
+              className="w-5 h-5"
+            />
           </div>
         </section>
 
-        {/* Texture */}
+        {/* -------------------- Texture -------------------- */}
         <section className="mb-6 pb-6 border-b border-gray-200">
           <h4 className="text-xs font-medium text-gray-600 mb-3">Shop By Texture</h4>
-          <div className="flex gap-3">
+
+          <div className="grid grid-cols-4 gap-3">
             {textures.map((t) => (
               <button
                 key={t.id}
                 onClick={() => setTexture(t.id)}
-                className={`p-3 rounded-lg border transition ${texture === t.id ? "border-pink-300 bg-pink-50 text-pink-600" : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
-                title={t.label}
+                className={`p-3 rounded-lg border transition ${texture === t.id
+                  ? "border-pink-300 bg-pink-50 text-pink-600"
+                  : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+                  }`}
               >
-                <div className="w-6 h-6">{t.icon()}</div>
+                <div className="w-6 h-6 mx-auto">{t.icon()}</div>
+                <p className="text-[10px] mt-1 text-center">{t.label}</p>
               </button>
             ))}
           </div>
         </section>
 
-        {/* Active Ingredients */}
+        {/* -------------------- Ingredients -------------------- */}
         <section>
           <h4 className="text-xs font-medium text-gray-600 mb-3">Active Ingredient</h4>
-          <div className="flex flex-col gap-2 text-xs">
+
+          <div className="flex flex-col gap-2">
             {ingredients.map((ing) => (
               <label key={ing} className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -437,9 +426,8 @@ function PrecisionSidebar({ onChange }: { onChange?: (filters: any) => void }) {
                     updated.has(ing) ? updated.delete(ing) : updated.add(ing);
                     setSelectedIngredient(Array.from(updated));
                   }}
-                  className="w-4 h-4"
                 />
-                <span className="text-xs text-gray-700">{ing}</span>
+                <span className="text-xs">{ing}</span>
               </label>
             ))}
           </div>
@@ -449,307 +437,224 @@ function PrecisionSidebar({ onChange }: { onChange?: (filters: any) => void }) {
   );
 }
 
-/* ---------------------------
-   Texture icons
-   (simple inline svgs)
-   --------------------------- */
+/* ------------------------------------
+   Texture Icons
+------------------------------------ */
 function dropletIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
-      <path d="M12 2s5 5 5 9a5 5 0 11-10 0c0-4 5-9 5-9z" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 2s5 5 5 9a5 5 0 11-10 0c0-4 5-9 5-9z" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   );
 }
 function creamIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    <svg viewBox="0 0 24 24" fill="none">
       <circle cx="12" cy="12" r="6" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   );
 }
 function gelIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    <svg viewBox="0 0 24 24" fill="none">
       <rect x="4" y="6" width="16" height="12" rx="3" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   );
 }
 function oilIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" className="w-full h-full">
+    <svg viewBox="0 0 24 24" fill="none">
       <path d="M12 3c2 2 4 4.5 4 7a4 4 0 11-8 0c0-2.5 2-5 4-7z" stroke="currentColor" strokeWidth="1.2" />
     </svg>
   );
 }
 
-/* ---------------------------
-   Main page
-   --------------------------- */
-export default function CosmeticsProducts() {
+/* ------------------------------------
+   MAIN PAGE — FULLY RESPONSIVE NOW
+------------------------------------ */
+function CosmeticsProducts() {
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<any>({});
   const [isQuizOpen, setIsQuizOpen] = useState(false);
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
-  // handle quiz results
-  const handleQuizComplete = (quizFilters: any) => {
-    setFilters(quizFilters);
-    // close dialog (dialog uses controlled prop in this file)
-    setTimeout(() => setIsQuizOpen(false), 300);
-  };
-
-  // filtered products based on sidebar filters + search
   const filteredProducts = cosmeticsProducts.filter((product) => {
     const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase());
-
     const matchesConcerns =
-      !filters.concerns?.length || filters.concerns.some((concern: string) => product.concern.includes(concern));
-
+      !filters.concerns?.length || filters.concerns.some((c: string) => product.concern.includes(c));
     const matchesSkinType = !filters.skinType || product.skinType.includes(filters.skinType);
-
-    const matchesSensitive = !filters.sensitive || product.skinType.includes("Sensitive Skin");
-
     const matchesTexture = !filters.texture || product.texture === filters.texture;
-
     const matchesIngredient =
       !filters.ingredient?.length || filters.ingredient.some((ing: string) => product.activeIngredient.includes(ing));
 
-    return matchesSearch && matchesConcerns && matchesSkinType && matchesSensitive && matchesTexture && matchesIngredient;
+    return matchesSearch && matchesConcerns && matchesSkinType && matchesTexture && matchesIngredient;
   });
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Category Hero */}
-      <section className="bg-gradient-to-br from-pink-50 via-white to-pink-50/30 py-12 border-b  top-16 z-30 bg-white/95 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-pink-100 rounded-xl">
-                <Sparkles className="h-8 w-8 text-pink-600" />
-              </div>
-              <div>
-                <h1 className="text-3xl font-display font-bold text-liminara-charcoal">Skin-Smart Cosmetics</h1>
-                <p className="text-sm text-muted-foreground">{filteredProducts.length} products available</p>
-              </div>
+      {/* -------------------- Hero -------------------- */}
+      <section className="bg-gradient-to-br from-pink-50 via-white to-pink-50/30 py-10 border-b top-16 z-30">
+        <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="p-3 bg-pink-100 rounded-xl">
+              <Sparkles className="h-8 w-8 text-pink-600" />
             </div>
-
             <div>
-              <Dialog open={isQuizOpen} onOpenChange={setIsQuizOpen}>
-                <DialogTrigger asChild>
-                  <Button size="lg" className="bg-pink-600 hover:bg-pink-700 text-white">
-                    <TestTube className="mr-2 h-5 w-5" />
-                    Skin Finder Quiz
-                  </Button>
-                </DialogTrigger>
-
-                <DialogContent className="sm:max-w-md">
-                  <DialogHeader>
-                    <DialogTitle className="text-2xl">Skin Finder Quiz</DialogTitle>
-                    <DialogDescription>Answer a few questions to find products perfect for your skin</DialogDescription>
-                  </DialogHeader>
-
-                  <SkinFinderQuiz onComplete={handleQuizComplete} />
-                </DialogContent>
-              </Dialog>
+              <h1 className="text-3xl font-bold">Skin-Smart Cosmetics</h1>
+              <p className="text-sm text-muted-foreground">{filteredProducts.length} products available</p>
             </div>
           </div>
+
+          <Dialog open={isQuizOpen} onOpenChange={setIsQuizOpen}>
+            <DialogTrigger asChild>
+              <Button className="bg-pink-600 hover:bg-pink-700 text-white w-auto">
+                <TestTube className="mr-2 h-5 w-5" />
+                Skin Finder Quiz
+              </Button>
+            </DialogTrigger>
+
+            <DialogContent className="sm:max-w-md w-[90%]">
+              <DialogHeader>
+                <DialogTitle className="text-2xl">Skin Finder Quiz</DialogTitle>
+                <DialogDescription>Find the best products for your skin</DialogDescription>
+              </DialogHeader>
+              <SkinFinderQuiz onComplete={(f) => {
+                setFilters(f);
+                setTimeout(() => setIsQuizOpen(false), 300);
+              }} />
+            </DialogContent>
+          </Dialog>
         </div>
       </section>
 
-      {/* Main content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex gap-8">
-          <PrecisionSidebar onChange={setFilters} />
+      {/* -------------------- Content -------------------- */}
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        {/* Mobile Filters Button */}
+        <div className="lg:hidden mb-4">
+          <Dialog open={isFiltersOpen} onOpenChange={setIsFiltersOpen}>
+            <DialogTrigger asChild>
+              <Button className="bg-pink-600 hover:bg-pink-700 text-white w-auto">
+                <Sparkles className="mr-2 h-5 w-5" />
+                SHOP WITH PRECISION
+              </Button>
+            </DialogTrigger>
 
+            <DialogContent className="sm:max-w-lg w-[95%] max-h-[85vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle className="text-xl">SHOP WITH PRECISION</DialogTitle>
+                <DialogDescription>Filter products by your preferences</DialogDescription>
+              </DialogHeader>
+              <PrecisionSidebar onChange={(f) => {
+                setFilters(f);
+              }} />
+            </DialogContent>
+          </Dialog>
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* SIDEBAR - Desktop Only */}
+          <div className="hidden lg:block">
+            <PrecisionSidebar onChange={setFilters} />
+          </div>
+
+          {/* MAIN PRODUCTS */}
           <div className="flex-1">
-            {/* Search */}
-            <div className="mb-6">
+            {/* SEARCH */}
+            <div className="mb-6 w-full">
               <div className="relative">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
                   type="text"
                   placeholder="Search cosmetics..."
                   value={searchQuery}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value)}
-                  className="pl-12 py-6 text-lg"
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-12 py-6 text-lg w-full"
                 />
               </div>
             </div>
 
-            {/* Products grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* PRODUCT GRID */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredProducts.map((product, index) => (
-                <motion.div key={product.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: index * 0.04 }}>
-                  <Card className="p-6 hover-lift group h-full flex flex-col">
-                    <div className="aspect-square bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl mb-4 flex items-center justify-center relative overflow-hidden">
-                      <Sparkles className="h-20 w-20 text-pink-600" />
-                      <div className="absolute top-3 right-3">
-                        <Button size="sm" variant="ghost" className="bg-white/80 hover:bg-white">
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: index * 0.04 }}
+                >
+                  <InteractiveCard
+                    InteractiveColor="#ec4899"
+                    tailwindBgClass="bg-white"
+                    className="h-full"
+                    borderRadius="12px"
+                    rotationFactor={0.3}
+                  >
+                    <Card className="p-4 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition">
+                      <div className="relative rounded-lg overflow-hidden bg-gray-50">
+                        <img
+                          src={product.image}
+                          alt={product.name}
+                          className="w-full h-52 object-cover"
+                        />
+
+                        <button className="absolute top-3 right-3 bg-white p-2 rounded-full shadow hover:bg-gray-100">
                           <Heart className="h-4 w-4 text-pink-600" />
-                        </Button>
+                        </button>
                       </div>
-                    </div>
 
-                    <div className="flex gap-2 mb-3 flex-wrap">
                       {product.dermatologyTested && (
-                        <Badge variant="outline" className="border-green-600 text-green-700 text-xs">
-                          <Shield className="h-3 w-3 mr-1" />
-                          Derma Tested
-                        </Badge>
+                        <div className="mt-3">
+                          <Badge variant="outline" className="border-green-600 text-green-700 text-xs">
+                            <Shield className="h-3 w-3 mr-1" /> Derma Tested
+                          </Badge>
+                        </div>
                       )}
-                    </div>
 
-                    <h3 className="text-xl font-bold text-liminara-charcoal mb-2">{product.name}</h3>
-                    <p className="text-sm text-muted-foreground mb-4 flex-grow">{product.benefit}</p>
+                      <h3 className="text-lg font-semibold mt-3">{product.name}</h3>
+                      <Badge className="mt-2 mb-4 bg-gradient-to-r from-pink-600 to-purple-600 text-white text-xs px-3 py-1 rounded-full">
+                        {product.collection} Collection
+                      </Badge>
 
-                    <div className="mb-4">
-                      <Badge className="bg-gradient-to-r from-pink-600 to-purple-600 text-white">{product.collection} Collection</Badge>
-                    </div>
 
-                    <div className="flex items-center justify-between pt-4 border-t">
-                      <span className="text-2xl font-bold text-pink-600">{product.price}</span>
-                      <div className="flex gap-2">
-                        <Button size="sm" variant="outline" className="group/btn">
-                          <Eye className="h-4 w-4 group-hover/btn:scale-110 transition-transform" />
-                        </Button>
-                        <Button size="sm" className="bg-pink-600 hover:bg-pink-700">
-                          <ShoppingCart className="h-4 w-4 mr-1" />
-                          Add
-                        </Button>
+                      <div className="flex items-center justify-between border-t pt-4">
+                        <span className="text-xl font-bold text-pink-600">{product.price}</span>
+
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline">
+                            <Eye className="h-4 w-4" />
+                          </Button>
+
+                          <Button size="sm" className="bg-pink-600 hover:bg-pink-700">
+                            <ShoppingCart className="h-4 w-4 mr-1" />
+                            Add
+                          </Button>
+                        </div>
                       </div>
-                    </div>
 
-                    <Link to={`/product/${product.id}`}>
-                      <Button variant="ghost" className="w-full mt-3 group-hover:bg-pink-50">
+                      <Button variant="ghost" className="w-full mt-3 text-gray-600 hover:bg-gray-100">
                         View Details
                         <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
-                    </Link>
-                  </Card>
+                    </Card>
+
+                  </InteractiveCard>
                 </motion.div>
               ))}
             </div>
 
-            {/* No results */}
+            {/* NO RESULTS */}
             {filteredProducts.length === 0 && (
               <div className="text-center py-16">
                 <Search className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-liminara-charcoal mb-2">No products found</h3>
-                <p className="text-muted-foreground mb-4">Try adjusting your filters or search query</p>
+                <h3 className="text-xl font-semibold">No products found</h3>
+                <p className="text-muted-foreground">Try adjusting your filters or search query</p>
               </div>
             )}
           </div>
         </div>
       </div>
-
-      {/* Collections section */}
-      <section className="py-16 bg-gradient-to-br from-pink-50 to-purple-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div className="text-center mb-12" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-4xl font-display font-bold text-liminara-charcoal mb-4">Our Collections</h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Clinical",
-                icon: TestTube,
-                description: "Advanced formulations with active ingredients for targeted skin concerns",
-                color: "from-blue-500 to-blue-600",
-                bgColor: "from-blue-50 to-blue-100",
-              },
-              {
-                name: "Organic",
-                icon: Leaf,
-                description: "Natural, plant-based ingredients for gentle, sustainable skincare",
-                color: "from-green-500 to-green-600",
-                bgColor: "from-green-50 to-green-100",
-              },
-              {
-                name: "Everyday",
-                icon: Droplet,
-                description: "Essential daily care products for all skin types and routines",
-                color: "from-pink-500 to-pink-600",
-                bgColor: "from-pink-50 to-pink-100",
-              },
-            ].map((collection, index) => (
-              <motion.div key={index} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * 0.1 }}>
-                <Card className={`p-8 hover-lift bg-gradient-to-br ${collection.bgColor}`}>
-                  <div className={`inline-flex p-4 bg-gradient-to-br ${collection.color} rounded-2xl mb-6`}>
-                    <collection.icon className="h-10 w-10 text-white" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-liminara-charcoal mb-3">{collection.name}</h3>
-                  <p className="text-muted-foreground mb-6">{collection.description}</p>
-                  <Button variant="outline" className="w-full group">
-                    Explore {collection.name}
-                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Safety & Transparency */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <Card className="p-8 bg-gradient-to-br from-purple-50 to-white border-2 border-purple-100">
-              <div className="grid md:grid-cols-2 gap-8">
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-3 bg-purple-100 rounded-xl">
-                      <Shield className="h-8 w-8 text-purple-600" />
-                    </div>
-                    <h2 className="text-3xl font-display font-bold text-liminara-charcoal">Safety First</h2>
-                  </div>
-                  <div className="space-y-4">
-                    <div>
-                      <h3 className="font-semibold text-lg mb-2">Patch Test Guidance</h3>
-                      <p className="text-muted-foreground">
-                        Always perform a patch test 24 hours before first use. Apply a small amount to your inner forearm and check for any reaction.
-                      </p>
-                    </div>
-
-                    <div>
-                      <h3 className="font-semibold text-lg mb-2">Cruelty-Free Commitment</h3>
-                      <p className="text-muted-foreground">All Liminara cosmetics are 100% cruelty-free. We never test on animals and use only ethical suppliers.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-3 bg-purple-100 rounded-xl">
-                      <TestTube className="h-8 w-8 text-purple-600" />
-                    </div>
-                    <h2 className="text-3xl font-display font-bold text-liminara-charcoal">Transparency</h2>
-                  </div>
-
-                  <div className="space-y-4">
-                    <div>
-                      <h3 className="font-semibold text-lg mb-2">Full Ingredient Lists</h3>
-                      <p className="text-muted-foreground">Every product page includes complete INCI ingredient lists with explanations of key actives and their benefits.</p>
-                    </div>
-
-                    <div>
-                      <h3 className="font-semibold text-lg mb-2">Dermatologist Tested</h3>
-                      <p className="text-muted-foreground">All formulations undergo rigorous dermatological testing to ensure safety and efficacy for all skin types.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-8 border-t">
-                <Button className="bg-purple-600 hover:bg-purple-700">
-                  View Full Ingredient Transparency Report
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </div>
-            </Card>
-          </motion.div>
-        </div>
-      </section>
     </div>
   );
 }
+
+export default CosmeticsProducts;

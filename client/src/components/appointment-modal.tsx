@@ -50,7 +50,7 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
   const bookAppointmentMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
       const appointmentDateTime = new Date(`${data.appointmentDate}T${data.appointmentTime}`);
-      
+
       const response = await apiRequest('POST', '/api/appointments', {
         ...data,
         appointmentDate: appointmentDateTime.toISOString(),
@@ -76,9 +76,9 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!formData.customerName || !formData.customerEmail || !formData.customerPhone || 
-        !formData.appointmentDate || !formData.appointmentTime) {
+
+    if (!formData.customerName || !formData.customerEmail || !formData.customerPhone ||
+      !formData.appointmentDate || !formData.appointmentTime) {
       toast({
         title: "Please fill in all required fields",
         variant: "destructive",
@@ -88,7 +88,7 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
 
     const appointmentDateTime = new Date(`${formData.appointmentDate}T${formData.appointmentTime}`);
     const now = new Date();
-    
+
     if (appointmentDateTime <= now) {
       toast({
         title: "Please select a future date and time",
@@ -105,7 +105,7 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
       // Store appointment data in sessionStorage for after authentication
       sessionStorage.setItem('pendingAction', 'book-appointment');
       sessionStorage.setItem('pendingAppointmentData', JSON.stringify(formData));
-      
+
       // Redirect to Auth0 authentication
       loginWithRedirect({
         appState: {
@@ -146,21 +146,21 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
   // Generate time slots (filtered for today)
   const allTimeSlots = [
     "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
-    "12:00", "12:30", "14:00", "14:30", "15:00", "15:30", 
+    "12:00", "12:30", "14:00", "14:30", "15:00", "15:30",
     "16:00", "16:30", "17:00", "17:30", "18:00"
   ];
 
   // Helper function to get available time slots for a specific date
   const getAvailableTimeSlotsForDate = (dateString: string) => {
     if (!dateString) return allTimeSlots;
-    
+
     const selectedDate = new Date(dateString);
     const currentDate = new Date();
-    
+
     // If selected date is today, filter out past times
     if (selectedDate.toDateString() === currentDate.toDateString()) {
       const currentTime = currentDate.getHours() * 100 + currentDate.getMinutes();
-      
+
       return allTimeSlots.filter(timeSlot => {
         const [hours, minutes] = timeSlot.split(':').map(Number);
         const slotTime = hours * 100 + minutes;
@@ -168,7 +168,7 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
         return slotTime > currentTime + 30;
       });
     }
-    
+
     // For future dates, show all time slots
     return allTimeSlots;
   };
@@ -240,10 +240,9 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
                     <CardTitle className="text-lg">Meeting Types</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div 
-                      className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
-                        formData.meetingType === 'virtual_showroom' ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-primary/50'
-                      }`}
+                    <div
+                      className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${formData.meetingType === 'virtual_showroom' ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-primary/50'
+                        }`}
                       onClick={() => setFormData(prev => ({ ...prev, meetingType: 'virtual_showroom' }))}
                     >
                       <div className="flex items-center space-x-3">
@@ -255,10 +254,9 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
                       </div>
                     </div>
 
-                    <div 
-                      className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
-                        formData.meetingType === 'consultation' ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-primary/50'
-                      }`}
+                    <div
+                      className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${formData.meetingType === 'consultation' ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-primary/50'
+                        }`}
                       onClick={() => setFormData(prev => ({ ...prev, meetingType: 'consultation' }))}
                     >
                       <div className="flex items-center space-x-3">
@@ -270,10 +268,9 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
                       </div>
                     </div>
 
-                    <div 
-                      className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
-                        formData.meetingType === 'product_demo' ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-primary/50'
-                      }`}
+                    <div
+                      className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${formData.meetingType === 'product_demo' ? 'border-primary bg-primary/5' : 'border-gray-200 hover:border-primary/50'
+                        }`}
                       onClick={() => setFormData(prev => ({ ...prev, meetingType: 'product_demo' }))}
                     >
                       <div className="flex items-center space-x-3">
@@ -331,7 +328,7 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
                         <Input
                           value={formData.customerPhone}
                           onChange={(e) => setFormData(prev => ({ ...prev, customerPhone: e.target.value }))}
-                          placeholder="+91 98765 43210"
+                          placeholder="+91 70830 96332"
                           className="border-primary/20 focus:border-primary"
                           required
                         />
@@ -352,7 +349,7 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
                                 const newAvailableSlots = getAvailableTimeSlotsForDate(newDate);
                                 const currentTime = prev.appointmentTime;
                                 const isTimeStillAvailable = newAvailableSlots.includes(currentTime);
-                                
+
                                 return {
                                   ...prev,
                                   appointmentDate: newDate,
@@ -503,7 +500,7 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
                 <div className="bg-primary rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6">
                   <CheckCircle className="w-8 h-8 text-white" />
                 </div>
-                
+
                 <h3 className="text-2xl font-bold text-primary mb-4">Appointment Confirmed!</h3>
                 <p className="text-primary/80 mb-6">
                   Your virtual meeting has been successfully booked for {new Date(formData.appointmentDate).toLocaleDateString()} at {formData.appointmentTime}.

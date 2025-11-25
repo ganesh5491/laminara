@@ -54,7 +54,7 @@ app.use((req, res, next) => {
     throw err;
   });
 
-  const port = parseInt(process.env.PORT || "5002", 10);
+  const port = parseInt(process.env.PORT || "5000", 10);
 
   // Add error handling for server
   server.on("error", (err) => {

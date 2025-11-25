@@ -78,7 +78,7 @@ function generateCancellationEmailTemplates($cancellationData) {
                     <p>If you have any questions about your cancellation or refund, please contact us:</p>
                     <p>
                         📧 Email: <a href="mailto:support@indosaga.com">support@indosaga.com</a><br>
-                        📱 Phone: +91 98765 43210<br>
+                        📱 Phone: +91 70830 96332<br>
                         🕒 Support Hours: Mon-Sat, 9 AM - 7 PM
                     </p>
                 </div>

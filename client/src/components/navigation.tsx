@@ -17,13 +17,26 @@ export default function Navigation({
 
   const navLinks = [
     // { href: "/", label: "Home" },
-    { href: "/liminara", label: "liminara" },
+    // { href: "/liminara", label: "liminara" },
     { href: "/products", label: "Products" },
-    { href: "/pharma", label: "Pharma" },
-    { href: "/cosmetics", label: "Cosmetics" },
-    { href: "/about-liminara", label: "About" },
-    { href: "/contact-liminara", label: "Contact" },
+    // { href: "/pharma", label: "Pharma" },
+    { href: "/#cosmetics-section", label: "Cosmetics", isInternal: true },
+    { href: "/#collection-section", label: "Collection", isInternal: true },
+    // { href: "/about-liminara", label: "About" },
+    // { href: "/contact-liminara", label: "Contact" },
   ];
+
+  // Handle internal navigation to sections
+  const handleNavClick = (e: React.MouseEvent, item: any) => {
+    if (item.isInternal && location.pathname === '/') {
+      e.preventDefault();
+      const sectionId = item.href.replace('/#', '');
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
 
   return (
     <nav className="bg-white shadow-lg sticky top-0 z-40">
@@ -41,6 +54,7 @@ export default function Navigation({
             <Link
               key={item.href}
               to={item.href}
+              onClick={(e) => handleNavClick(e, item)}
               className={`font-medium transition cursor-pointer ${location.pathname === item.href ? "text-primary" : "text-gray-700 hover:text-primary"
                 }`}
             >
@@ -108,7 +122,10 @@ export default function Navigation({
                 to={item.href}
                 className={`py-2 font-medium cursor-pointer block ${location.pathname === item.href ? "text-primary" : "text-gray-700"
                   }`}
-                onClick={() => setOpen(false)}
+                onClick={(e) => {
+                  handleNavClick(e, item);
+                  setOpen(false);
+                }}
               >
                 {item.label}
               </Link>

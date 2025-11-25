@@ -76,7 +76,7 @@ export default function HelpdeskModal({ isOpen, onClose }: HelpdeskModalProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.customerName || !formData.customerEmail || !formData.subject || !formData.message) {
       toast({
         title: "Please fill in all required fields",
@@ -89,7 +89,7 @@ export default function HelpdeskModal({ isOpen, onClose }: HelpdeskModalProps) {
       // Store support ticket data in sessionStorage for after authentication
       sessionStorage.setItem('pendingAction', 'submit-ticket');
       sessionStorage.setItem('pendingSupportTicketData', JSON.stringify(formData));
-      
+
       // Redirect to Auth0 authentication
       loginWithRedirect({
         appState: {
@@ -146,10 +146,10 @@ export default function HelpdeskModal({ isOpen, onClose }: HelpdeskModalProps) {
                   <Phone className="w-4 h-4 text-primary" />
                   <div>
                     <div className="font-medium text-sm">Phone Support</div>
-                    <div className="text-xs text-gray-600">+91 98765 43210</div>
+                    <div className="text-xs text-gray-600">+91 70830 96332</div>
                   </div>
                 </div>
-                
+
                 <div className="flex items-center space-x-3 p-3 bg-accent/5 rounded-lg">
                   <Mail className="w-4 h-4 text-accent" />
                   <div>
@@ -238,7 +238,7 @@ export default function HelpdeskModal({ isOpen, onClose }: HelpdeskModalProps) {
                       <Input
                         value={formData.customerPhone}
                         onChange={(e) => setFormData(prev => ({ ...prev, customerPhone: e.target.value }))}
-                        placeholder="+91 98765 43210"
+                        placeholder="+91 70830 96332"
                         className="border-primary/20 focus:border-primary"
                       />
                     </div>

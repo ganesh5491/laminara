@@ -64,11 +64,7 @@ export default function Footer() {
                                     Products
                                 </Link>
                             </li>
-                            <li>
-                                <Link href="/deals" className="text-gray-600 hover:text-liminara-rose transition-colors cursor-pointer text-sm">
-                                    ₹1 Deals
-                                </Link>
-                            </li>
+
                             <li>
                                 <Link href="/about" className="text-gray-600 hover:text-liminara-rose transition-colors cursor-pointer text-sm">
                                     About Us
@@ -114,7 +110,7 @@ export default function Footer() {
                             </div>
                             <div className="flex items-center gap-3 text-gray-600">
                                 <Phone className="h-4 w-4 text-liminara-rose flex-shrink-0" />
-                                <span>+91 98765 43210</span>
+                                <span>+91 70830 96332</span>
                             </div>
                             <div className="flex items-center gap-3 text-gray-600">
                                 <Mail className="h-4 w-4 text-liminara-rose flex-shrink-0" />

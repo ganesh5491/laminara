@@ -33,7 +33,7 @@ export default function ScrollToTop() {
   return (
     <Button
       onClick={scrollToTop}
-      className="fixed bottom-4 right-4 md:right-8 w-12 h-12 wood-texture rounded-full shadow-lg flex items-center justify-center text-white hover:opacity-90 transition-opacity z-40"
+      className="fixed bottom-24 right-4 md:right-8 w-12 h-12 bg-gradient-to-r from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 rounded-full shadow-lg flex items-center justify-center text-white hover:opacity-90 transition-opacity z-40"
       data-testid="button-scroll-to-top"
     >
       <ArrowUp className="h-5 w-5" />

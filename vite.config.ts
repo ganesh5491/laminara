@@ -18,8 +18,8 @@ if (process.env.NODE_ENV !== "production" && process.env.REPL_ID !== undefined) 
 }
 
 export default defineConfig({
-  // ✅ Use "/IndoSaga/" in production, "/" in dev
-  base: process.env.NODE_ENV === "production" ? "/IndoSaga/" : "/",
+  // ✅ Use "/" for Netlify deployment
+  base: "/",
   plugins,
   resolve: {
     alias: {
@@ -30,7 +30,7 @@ export default defineConfig({
   },
   root: path.resolve(__dirname, "client"),
   build: {
-    outDir: path.resolve(__dirname, "client", "dist"),
+    outDir: path.resolve(__dirname, "dist"),
     emptyOutDir: true,
   },
   server: {

@@ -96,7 +96,7 @@ export default function ContactLiminara() {
         {
             icon: Phone,
             title: "Phone",
-            value: "+91 98765 43210",
+            value: "+91 70830 96332",
             link: "tel:+919876543210",
             color: "from-blue-500 to-blue-600",
         },
@@ -110,7 +110,7 @@ export default function ContactLiminara() {
         {
             icon: MessageSquare,
             title: "WhatsApp",
-            value: "+91 98765 43210",
+            value: "+91 70830 96332",
             link: "https://wa.me/919876543210",
             color: "from-green-500 to-green-600",
         },
@@ -349,8 +349,8 @@ export default function ContactLiminara() {
                                                 type="button"
                                                 onClick={() => setFormData({ ...formData, inquiryType: type })}
                                                 className={`p-4 rounded-xl border-2 transition-all duration-300 ${formData.inquiryType === type
-                                                        ? "border-liminara-rose bg-liminara-rose/10 text-liminara-rose"
-                                                        : "border-gray-200 hover:border-liminara-rose/50"
+                                                    ? "border-liminara-rose bg-liminara-rose/10 text-liminara-rose"
+                                                    : "border-gray-200 hover:border-liminara-rose/50"
                                                     }`}
                                             >
                                                 <div className="font-semibold capitalize">{type}</div>
@@ -403,7 +403,7 @@ export default function ContactLiminara() {
                                             id="phone"
                                             name="phone"
                                             type="tel"
-                                            placeholder="+91 98765 43210"
+                                            placeholder="+91 70830 96332"
                                             value={formData.phone}
                                             onChange={handleInputChange}
                                             className="text-base py-6 border-2 focus:border-liminara-rose transition-colors"

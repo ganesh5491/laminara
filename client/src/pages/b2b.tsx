@@ -193,7 +193,7 @@ export default function B2BPage() {
                                             <Input
                                                 required
                                                 type="tel"
-                                                placeholder="+91 98765 43210"
+                                                placeholder="+91 70830 96332"
                                                 value={formData.phone}
                                                 onChange={(e) => handleChange("phone", e.target.value)}
                                             />
